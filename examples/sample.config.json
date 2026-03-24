@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "log": {
+    "file": "apisentinel.log",
+    "level": "INFO"
+  },
+  "dashboard": {
+    "host": "127.0.0.1",
+    "port": 8765
+  },
+  "defaults": {
+    "timeout_seconds": 15,
+    "interval_seconds": 30,
+    "retries": 2,
+    "backoff_base_seconds": 1,
+    "max_backoff_seconds": 15,
+    "rate_limit_per_minute": 30,
+    "expected_status": [200]
+  },
+  "endpoints": [
+    {
+      "name": "HTTPBin GET",
+      "url": "https://httpbin.org/get",
+      "method": "GET"
+    },
+    {
+      "name": "HTTPBin Status 418",
+      "url": "https://httpbin.org/status/418",
+      "method": "GET",
+      "expected_status": [418]
+    }
+  ]
+}
